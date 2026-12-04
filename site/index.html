@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growfica · Your empty bottles are worth money</title>
+<meta name="description" content="Free recycling pickup anywhere in Lagos. We weigh your bottles, cans and scrap at your door, you confirm the weight on your phone, and we pay you in naira to any Nigerian bank.">
+<meta property="og:title" content="Growfica · Your empty bottles are worth money">
+<meta property="og:description" content="Free doorstep recycling pickup in Lagos. Weighed in front of you, paid to your bank.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://growfica.com/">
+<meta name="theme-color" content="#0F5A40">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Growfica">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23F2B705'/%3E%3Cpath d='M9 21c0-7 5-12 14-12-1 9-6 13-12 13' fill='%230F5A40'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in gutter">
+    <a class="brand" href="#home" aria-label="Growfica home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--coin)"/><path d="M9 21c0-7 5-12 14-12-1 9-6 13-12 13" fill="var(--brand)"/><path d="M10 22c3-4 6-7 10-9" stroke="var(--coin)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span class="brand-name">Growfica</span>
+    </a>
+    <nav class="site-links" aria-label="On this page">
+      <a href="#how" data-scroll>How it works</a>
+      <a href="#collect" data-scroll>What we collect</a>
+      <a href="#about" data-scroll>About us</a>
+      <a href="#estates" data-scroll>Estates and offices</a>
+    </nav>
+    <nav class="seg" id="nav" aria-label="Sections" hidden>
+      <a href="#recycle" data-v="recycle">My wallet</a>
+      <a href="#rep" data-v="rep" hidden>Rep</a>
+      <a href="#admin" data-v="admin" hidden>Admin</a>
+    </nav>
+    <span class="who" id="who" hidden></span>
+    <button class="bell" type="button" id="btn-bell" aria-label="Notifications" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 1 1 12 0c0 4 1.5 6 2.5 7H3.5C4.5 16 6 14 6 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="bell-n" id="bell-n" hidden>0</span>
+    </button>
+    <a class="btn ghost sm" href="#join" id="btn-login" data-tab="in">Log in</a>
+    <a class="btn coin sm" href="#join" id="btn-join" data-tab="up">Book a pickup</a>
+    <a class="btn coin sm" href="#recycle" id="btn-wallet" hidden>My wallet</a>
+    <button class="btn ghost sm" type="button" id="btn-out" hidden>Log out</button>
+  </div>
+</header>
+
+<div class="banner gutter-box" id="setup" hidden>This site isn't connected to its database yet. Open <code>config.js</code>, paste your Supabase Project URL and public key, then upload the folder again.</div>
+<div class="banner gutter-box" id="offline" hidden></div>
+
+<!-- ===================== PUBLIC WEBSITE ===================== -->
+<main id="main">
+<div class="view site" id="v-home">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Your empty bottles are worth money.</h1>
+        <p class="lede">Book a free pickup anywhere in Lagos. A Growfica rep weighs your bottles, cans and scrap at your door, you confirm the weight on your phone, and we pay you in naira to any Nigerian bank.</p>
+        <div class="btns">
+          <a class="btn coin lg" href="#join" data-tab="up" data-cta>Book a pickup</a>
+          <a class="btn ghost lg on-dark" id="wa-link" href="https://wa.me/2348108349600" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <p class="hero-note">No app to download. Sign up with your phone number and a PIN.</p>
+        <p class="hero-stats" id="hero-stats" hidden></p>
+      </div>
+      <figure class="hero-visual" id="hero-visual">
+        <div class="hero-photo" data-photo="hero" hidden></div>
+        <div class="tk-shadow"><div class="ticket big" id="demo-ticket" aria-label="Example scale ticket">
+          <div class="tk-h"><span>Growfica scale ticket</span><span>Example</span></div>
+          <div class="tk-sub"><span>GF-7Q2K4M</span><span id="demo-when">Thu, 10:42am</span></div>
+          <div class="tk-lines" id="demo-lines">
+            <div class="tk-line"><span>PET bottles</span><span>6.0 kg × 20</span><span>120 $G</span></div>
+            <div class="tk-line"><span>HDPE containers</span><span>2.0 kg × 15</span><span>30 $G</span></div>
+            <div class="tk-line"><span>Aluminium cans</span><span>1.0 kg × 50</span><span>50 $G</span></div>
+          </div>
+          <div class="tk-rule"></div>
+          <div class="tk-total"><span id="demo-kg">9.0 kg</span><span id="demo-g">200 $G</span></div>
+          <div class="tk-pay"><span>You receive</span><b id="demo-ngn">₦2,000</b></div>
+          <div class="tk-stamp" aria-hidden="true">Confirmed by customer</div>
+        </div></div>
+        <figcaption class="sr">An example scale ticket: each material is weighed, multiplied by its rate, and the total is paid in naira once you confirm.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="The short version">
+    <div class="wrap facts-in">
+      <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22h3l2-7h11l3 7h5" class="s"/><circle cx="9" cy="23" r="3" class="s"/><circle cx="24" cy="23" r="3" class="s"/><path d="M13 15V9h6l1 6" class="s"/></svg><p><b>Free pickup</b>We come to your gate. You never pay us anything.</p></div>
+      <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="17" width="22" height="9" rx="2" class="s"/><path d="M9 17v-3h14v3M13 21h6" class="s"/><path d="M16 14V6" class="s"/></svg><p><b>Weighed in front of you</b>On a digital scale, with a ticket you check.</p></div>
+      <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="15" rx="2" class="s"/><circle cx="16" cy="16.5" r="3.5" class="s"/><path d="M8 13v7M24 13v7" class="s"/></svg><p><b>Paid to your bank</b>Any Nigerian bank or wallet, from <span data-min-cash>₦500</span>.</p></div>
+      <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-9-8.5-9-15a9 9 0 0 1 18 0c0 6.5-9 15-9 15Z" class="s"/><circle cx="16" cy="13" r="3" class="s"/></svg><p><b>All of Lagos</b>Every one of the 20 local government areas.</p></div>
+    </div>
+  </section>
+
+  <section class="sec how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">What happens to your bottles</h2>
+      <p class="sec-lede">From your kitchen to the recycler, and from the scale to your bank account.</p>
+      <ol class="route">
+        <li class="stop">
+          <div class="stop-art"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="24" y="10" width="32" height="58" rx="6" class="ink fill-w"/><rect x="29" y="18" width="22" height="38" rx="2" class="fill-soft"/><rect x="32" y="24" width="16" height="4" rx="1" class="fill-brand"/><rect x="32" y="32" width="10" height="4" rx="1" class="fill-coin"/><rect x="32" y="40" width="14" height="4" rx="1" class="fill-brand"/><circle cx="40" cy="62" r="2.5" class="fill-ink"/></svg></div>
+          <h3>Book on your phone</h3>
+          <p>Count your bottles, pick a day and a time window. It takes two minutes.</p>
+        </li>
+        <li class="stop">
+          <div class="stop-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 50h10l6-16h22l8 16h10" class="ink"/><path d="M30 34V22h16l4 12" class="ink fill-coin"/><rect x="50" y="38" width="16" height="12" rx="2" class="ink fill-brand"/><circle cx="22" cy="54" r="7" class="ink fill-w"/><circle cx="60" cy="54" r="7" class="ink fill-w"/><circle cx="22" cy="54" r="2" class="fill-ink"/><circle cx="60" cy="54" r="2" class="fill-ink"/></svg></div>
+          <h3>We come to your gate</h3>
+          <p>A Growfica rep collects on the day you chose. Busy that day? The rep may suggest another time, and you decide.</p>
+        </li>
+        <li class="stop">
+          <div class="stop-art"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="48" width="52" height="16" rx="4" class="ink fill-w"/><rect x="30" y="53" width="20" height="6" rx="1" class="fill-ink"/><path d="M33 56h3M38 56h3M43 56h3" stroke="var(--coin)" stroke-width="1.6"/><path d="M26 48l4-22h20l4 22" class="ink fill-soft"/><path d="M33 26v-6h14v6" class="ink"/><path d="M36 34h8M36 40h8" class="ink"/></svg></div>
+          <h3>Weighed in front of you</h3>
+          <p>Each material goes on a digital scale. The rep logs the reading straight into Growfica.</p>
+        </li>
+        <li class="stop">
+          <div class="stop-art"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="24" y="10" width="32" height="58" rx="6" class="ink fill-w"/><rect x="29" y="18" width="22" height="30" rx="2" class="fill-ticket ink-thin"/><path d="M32 24h16M32 29h16M32 34h10" stroke="var(--ink-3)" stroke-width="1.4"/><circle cx="40" cy="57" r="6" class="fill-brand"/><path d="M37 57l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>You confirm the ticket</h3>
+          <p>The scale ticket appears on your phone. Nothing is paid until you agree with the weight.</p>
+        </li>
+        <li class="stop">
+          <div class="stop-art"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="26" width="60" height="32" rx="4" class="ink fill-brand"/><rect x="16" y="32" width="48" height="20" rx="2" class="ink-light"/><circle cx="40" cy="42" r="7" class="fill-coin ink"/><text x="40" y="45.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--coin-ink)" font-family="var(--font-body)">₦</text></svg></div>
+          <h3>Money in your bank</h3>
+          <p>You earn Growfica dollars ($G). Cash them out as naira to any Nigerian bank, from <span data-min-cash>₦500</span>.</p>
+        </li>
+        <li class="stop">
+          <div class="stop-art"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="30" width="48" height="30" rx="3" class="ink fill-soft"/><path d="M16 38h48M16 46h48M16 54h48" class="ink-thin"/><path d="M28 30V20M40 30V16M52 30V22" class="ink"/><path d="M34 14a10 10 0 0 1 12 0" class="ink"/><path d="M44 11l2 3-3 1" class="ink"/></svg></div>
+          <h3>Back into use</h3>
+          <p>We sort and bale what we collect and sell it to recyclers, who turn it into new bottles, fibre and metal.</p>
+        </li>
+      </ol>
+      <div class="how-ticket">
+        <p><b>Why the ticket matters.</b> Scrap buyers often guess the weight. Growfica weighs everything with you watching and shows each line on your phone: the material, the kilos and the rate. You confirm before a single $G is paid, and you can flag anything that looks wrong.</p>
+        <div class="how-photo" data-photo="weigh" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec collect" id="collect" aria-labelledby="collect-h">
+    <div class="wrap">
+      <h2 id="collect-h">What we collect and what we pay</h2>
+      <p class="sec-lede" id="collect-lede">Today's rates per kilo. 1 $G = ₦10, and that value never changes.</p>
+      <div class="mats" id="mats-public">
+        <div class="mat-tile" data-mat="pet"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 6h10v6l4 6v38a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3V18l4-6Z" class="ink fill-w"/><rect x="26" y="4" width="12" height="5" rx="1" class="fill-brand"/><rect x="23" y="28" width="18" height="12" class="fill-coin"/><path d="M23 46h18" class="ink-thin"/></svg><h3>PET bottles</h3><p>Water, soft-drink and juice bottles</p><b class="mat-rate">₦200 per kg</b></div>
+        <div class="mat-tile" data-mat="hdpe"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 22h32a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4Z" class="ink fill-brand"/><path d="M20 22v-8h12v8" class="ink"/><rect x="22" y="9" width="8" height="5" class="fill-coin ink"/><path d="M36 22l6-8h6v8" class="ink fill-w"/><path d="M20 34h24" class="ink-light"/></svg><h3>HDPE containers</h3><p>Milk bottles, jerrycans, detergent and oil kegs</p><b class="mat-rate">₦150 per kg</b></div>
+        <div class="mat-tile" data-mat="alu"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 12h24l2 6v32l-2 6H20l-2-6V18Z" class="ink fill-w"/><path d="M18 18h28M18 50h28" class="ink"/><rect x="18" y="26" width="28" height="16" class="fill-coin"/><path d="M28 12V9h8v3" class="ink"/></svg><h3>Aluminium cans</h3><p>Drink cans. Crushed is fine</p><b class="mat-rate">₦500 per kg</b></div>
+        <div class="mat-tile" data-mat="metal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44l26-26 8 8-26 26Z" class="ink fill-soft"/><circle cx="44" cy="20" r="9" class="ink fill-w"/><circle cx="44" cy="20" r="3.5" class="ink fill-brand"/><path d="M14 54h36" class="ink"/></svg><h3>Scrap metal</h3><p>Iron and steel pieces</p><b class="mat-rate">₦100 per kg</b></div>
+      </div>
+      <div class="collect-notes">
+        <p><b>Minimum pickup: <span data-min-kg>3 kg</span>.</b> <span id="collect-min">That's about 150 plastic bottles. Mix in cans, containers or scrap to get there sooner.</span></p>
+        <p><b>Get more for your bags.</b> Empty and rinse bottles and cans, keep each material in its own bag, and keep it dry. Clean, sorted material is weighed faster.</p>
+        <p class="muted"><b>Not yet:</b> pure-water sachets, glass, nylon bags and electronic waste.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gallery" id="gallery" aria-labelledby="gallery-h" hidden>
+    <div class="wrap">
+      <h2 id="gallery-h">From our pickups</h2>
+      <div class="gallery-row" id="gallery-row"></div>
+    </div>
+  </section>
+
+  <section class="why" aria-label="Why it matters">
+    <div class="wrap why-in">
+      <p class="why-big">Lagos throws away about 870,000 tonnes of plastic every year. Across Nigeria, less than 12% of plastic gets recycled.</p>
+      <p class="why-small">The rest blocks drains, floods streets and washes into the lagoon. Bottles and cans are only rubbish when nobody pays for them. Growfica pays the people who keep them.</p>
+      <p class="why-src">Figures: Associated Press (2025), ThisDay (2024).</p>
+    </div>
+  </section>
+
+  <section class="sec about" id="about" aria-labelledby="about-h">
+    <div class="wrap about-in">
+      <div class="about-story">
+        <h2 id="about-h">About Growfica</h2>
+        <p>Growfica started with a simple idea: the bottles and cans piling up in Lagos homes are worth something, and the people who save them should be the ones who get paid.</p>
+        <p>An earlier version of Growfica paid recyclers in store credit at Lagos malls. We've rebuilt it as a doorstep service that pays cash: book on your phone, we collect and weigh at your gate, and you're paid to your bank.</p>
+        <p>We're a Lagos company, collecting in all 20 local government areas and selling what we collect to Lagos recycling plants.</p>
+        <ul class="promises">
+          <li><b>You see the weight.</b> Every kilo is on a ticket you confirm.</li>
+          <li><b>You're paid in naira.</b> 1 $G is always ₦10, and cash-outs go to your own account.</li>
+          <li><b>What we collect gets recycled.</b> Sorted material goes to recycling plants, not the dump.</li>
+        </ul>
+      </div>
+      <aside class="founder" aria-label="Founder">
+        <div class="founder-photo" data-photo="founder"><span class="initials" aria-hidden="true">A</span></div>
+        <div>
+          <h3>Adeola Adeniregun</h3>
+          <p class="role">Founder</p>
+          <p>Adeola has spent seven years in finance across audit, payments and commodities, including KPMG and Flutterwave. Growfica puts that discipline into recycling: every pickup weighed, recorded and paid on the record.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec estates" id="estates" aria-labelledby="estates-h">
+    <div class="wrap estates-in">
+      <div class="estates-photo" data-photo="estates" hidden></div>
+      <div>
+        <h2 id="estates-h">For estates, offices and schools</h2>
+        <p>Buildings that produce more recyclables get a regular collection day. Each household or department keeps its own wallet, or you can pool earnings for a cause: a staff fund, a school project, the estate's security levy.</p>
+        <div class="btns"><a class="btn" id="wa-link-2" href="https://wa.me/2348108349600" target="_blank" rel="noopener">Ask about a collection day</a></div>
+        <p class="small muted">Or email <a href="mailto:hello@growfica.com">hello@growfica.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec board-sec" id="board-sec" aria-labelledby="board-h" hidden>
+    <div class="wrap">
+      <div class="card lb-card">
+        <div class="card-h"><h2 id="board-h">Top recyclers</h2>
+          <div class="tabs sm" role="tablist" aria-label="Leaderboard period">
+            <button type="button" role="tab" data-act="lb-period" data-p="month" aria-selected="true">This month</button>
+            <button type="button" role="tab" data-act="lb-period" data-p="all" aria-selected="false">All time</button>
+          </div>
+        </div>
+        <ol class="board" data-board><li class="empty">Loading the leaderboard…</li></ol>
+        <p class="small muted" data-board-note></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq-sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
+      <h2 id="faq-h">Questions</h2>
+      <div class="faq">
+        <details><summary>Where do you collect?</summary><p id="faq-areas">All 20 local government areas of Lagos, from Ikorodu to Badagry and Epe.</p></details>
+        <details><summary>How much do I need for a pickup?</summary><p id="faq-min">At least 3 kg in total, which is about 150 plastic bottles. Mix in cans, containers or scrap metal to get there sooner.</p></details>
+        <details><summary>What is $G?</summary><p id="faq-g">Growfica dollars. Your wallet counts in $G and 1 $G is always worth ₦10, so your balance keeps its value. Earn rates per kilo move with scrap prices.</p></details>
+        <details><summary>When can I cash out?</summary><p id="faq-cash">As soon as your balance reaches ₦500. Growfica sends cash-outs to your bank account, usually within one working day.</p></details>
+        <details><summary>What if the rep can't come on my day?</summary><p>The rep can suggest a new time up to a week after the day you chose, often to collect several pickups in your area together. You get a message and choose: accept the new time or keep yours.</p></details>
+        <details><summary>Will I know when the rep is coming?</summary><p>Yes. Growfica sends you a message when a rep takes your pickup, when they're on the way, when your weight is ready to confirm, and when $G lands in your wallet. Turn on phone alerts after you log in to get them even when Growfica isn't open.</p></details>
+        <details><summary>Does it cost anything?</summary><p>No. Pickup is free and you never pay Growfica anything.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-label="Get started">
+    <div class="wrap cta-in">
+      <p class="cta-big">Start with one bag.</p>
+      <p>Save your bottles for a week or two, then book. We'll do the rest.</p>
+      <div class="btns"><a class="btn lg" href="#join" data-tab="up" data-cta>Book a pickup</a><a class="btn ghost lg" href="#join" data-tab="in">Log in</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div class="app gutter" id="app">
+  <!-- JOIN -->
+  <section class="view" id="v-join" hidden>
+    <div class="card auth">
+      <div class="auth-h">
+        <h1 class="auth-t" id="auth-t">Create your Growfica account</h1>
+        <p class="small muted">Free to join. You'll log in with your phone number and a 6-digit PIN.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-up" aria-selected="true">Create account</button>
+        <button type="button" role="tab" id="tab-in" aria-selected="false">Log in</button>
+      </div>
+      <form id="f-up" novalidate>
+        <label class="field"><span>Your name</span><input id="up-name" maxlength="60" autocomplete="name" required></label>
+        <label class="field"><span>Phone number</span><input id="up-phone" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000" required></label>
+        <div class="row2">
+          <label class="field"><span>Choose a 6-digit PIN</span><input id="up-pin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+          <label class="field"><span>Repeat PIN</span><input id="up-pin2" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+        </div>
+        <div class="captcha" id="up-captcha" hidden></div>
+        <button class="btn coin" type="submit">Create my Growfica account</button>
+        <p class="small muted">Keep your PIN private. Growfica staff will never ask for it.</p>
+      </form>
+      <form id="f-in" novalidate hidden>
+        <label class="field"><span>Phone number</span><input id="in-phone" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000" required></label>
+        <label class="field"><span>PIN</span><input id="in-pin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
+        <div class="captcha" id="in-captcha" hidden></div>
+        <button class="btn" type="submit">Log in</button>
+        <p class="small muted">Forgot your PIN? Message Growfica on WhatsApp from the same number and we'll reset it.</p>
+      </form>
+      <a class="linkbtn back" href="#home">Back to the Growfica website</a>
+    </div>
+  </section>
+
+  <!-- CUSTOMER -->
+  <section class="view" id="v-recycle" hidden>
+    <div class="card alert-card" id="push-card" hidden></div>
+    <div class="cols">
+      <div class="stack">
+        <div class="wallet">
+          <div class="label">Your Growfica balance</div>
+          <div class="bal"><span class="bal-num" id="w-bal">0</span><span class="bal-unit">$G</span><span class="bal-ngn" id="w-ngn">≈ ₦0</span></div>
+          <div class="w-rank" id="w-rank" hidden></div>
+          <div class="wstats">
+            <div><span class="label">Can cash out</span><b id="w-avail">0 $G</b></div>
+            <div><span class="label">Awaiting credit</span><b id="w-pend">0 $G</b></div>
+            <div><span class="label">Recycled</span><b id="w-kg">0 kg</b></div>
+          </div>
+          <div class="rate-line" id="w-rate">1 $G = ₦10 · cash out from ₦500</div>
+        </div>
+
+        <div class="card" id="setup-card" hidden>
+          <div class="card-h"><h2>Where should we pick up?</h2></div>
+          <p class="muted small">Save your pickup details once. Our rep uses them to find you.</p>
+          <form id="f-profile-new"></form>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>Request a pickup</h2><span class="small muted" id="book-min">Minimum 3 kg per pickup</span></div>
+          <form id="f-book" novalidate>
+            <div class="mat-rows" id="book-mats"></div>
+            <div class="estimate" id="book-est"><span>Estimated</span><b>0 kg · 0 $G</b></div>
+            <p class="small muted">No scale at home? Just count. Our rep weighs everything at pickup, and you confirm the weight before $G is paid.</p>
+            <div class="row2">
+              <label class="field"><span>Pickup date</span><input type="date" id="b-date" required></label>
+              <label class="field"><span>Time window</span>
+                <select id="b-slot"><option value="morning">Morning · 8am–12pm</option><option value="afternoon">Afternoon · 12–4pm</option><option value="evening">Evening · 4–7pm</option></select>
+              </label>
+            </div>
+            <div class="small muted" id="b-addr">Pickup address: save your details first.</div>
+            <label class="field"><span>Notes for the rep (optional)</span><input id="b-notes" maxlength="200" placeholder="Gate code, landmark, which bags"></label>
+            <button class="btn coin" id="b-submit" type="submit">Request pickup</button>
+          </form>
+        </div>
+
+        <div class="card lb-card">
+          <div class="card-h"><h2>Top recyclers</h2>
+            <div class="tabs sm" role="tablist" aria-label="Leaderboard period">
+              <button type="button" role="tab" data-act="lb-period" data-p="month" aria-selected="true">This month</button>
+              <button type="button" role="tab" data-act="lb-period" data-p="all" aria-selected="false">All time</button>
+            </div>
+          </div>
+          <ol class="board" data-board><li class="empty">Loading the leaderboard…</li></ol>
+          <p class="small muted" data-board-note></p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h2>My pickups</h2><span class="small muted" id="my-count"></span></div>
+          <div class="list" id="my-orders"><div class="empty">Loading your pickups…</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>Cash out to your bank</h2></div>
+          <form id="f-cash" novalidate>
+            <div class="row2">
+              <label class="field"><span>Amount ($G)</span><input id="c-amt" type="number" inputmode="numeric" min="1" step="1" placeholder="50"></label>
+              <div class="field"><span>You receive</span><div class="estimate"><b id="c-ngn">₦0</b></div></div>
+            </div>
+            <label class="field"><span>Bank</span><select id="c-bank"></select></label>
+            <div class="row2">
+              <label class="field"><span>Account number (10 digits)</span><input id="c-acct" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+              <label class="field"><span>Account name</span><input id="c-name" maxlength="80"></label>
+            </div>
+            <button class="btn" id="c-submit" type="submit">Request cash-out</button>
+            <p class="small muted">Growfica reviews and sends cash-outs, usually within one working day.</p>
+          </form>
+          <div class="list" id="my-payouts"></div>
+        </div>
+
+        <div class="card">
+          <details>
+            <summary><h2>Wallet history</h2></summary>
+            <div class="list" id="my-history" style="margin-top:12px"></div>
+          </details>
+        </div>
+
+        <div class="card" id="profile-card" hidden>
+          <details id="profile-d">
+            <summary><h2>Pickup details</h2></summary>
+            <form id="f-profile" style="margin-top:12px"></form>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REP -->
+  <section class="view" id="v-rep" hidden>
+    <div class="card alert-card" data-push-slot hidden></div>
+    <div class="kpis" id="rep-kpis"></div>
+    <div class="cols">
+      <div class="card">
+        <div class="card-h"><h2>My jobs</h2><span class="small muted" id="rep-mine-count"></span></div>
+        <div class="list" id="rep-mine"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Open requests</h2>
+          <label class="small inline-sel"><span class="muted">Area</span><select id="rep-area"></select></label>
+        </div>
+        <div class="list" id="rep-open"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="view" id="v-admin" hidden>
+    <div class="card alert-card" data-push-slot hidden></div>
+    <div class="kpis" id="adm-kpis"></div>
+    <div class="cols">
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h2>Cash-outs to send</h2><span class="small muted" id="adm-pay-count"></span></div>
+          <div class="list" id="adm-payouts"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Needs attention</h2></div>
+          <div class="list" id="adm-exceptions"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>All pickups</h2><span class="small muted" id="adm-all-count"></span></div>
+          <div class="tbl-wrap" id="adm-all"></div>
+        </div>
+        <div class="card">
+          <details id="adm-photos-d">
+            <summary><h2>Website photos</h2></summary>
+            <div id="adm-photos" style="margin-top:12px"></div>
+          </details>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h2>Material mix and margin</h2></div>
+          <div class="tbl-wrap" id="adm-mix"></div>
+          <p class="small muted">Margin = offtake value of credited kg minus the naira value of $G issued for it, before logistics, sorting, baling and moisture loss.</p>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>People</h2><span class="small muted" id="adm-people-count"></span></div>
+          <input id="adm-people-q" placeholder="Search name, phone or area" aria-label="Search people">
+          <div class="list" id="adm-people"></div>
+        </div>
+        <div class="card">
+          <details id="adm-alerts-d">
+            <summary><h2>Order alerts on WhatsApp and Telegram</h2></summary>
+            <div id="adm-alerts" style="margin-top:12px"></div>
+          </details>
+        </div>
+        <div class="card">
+          <details>
+            <summary><h2>Rates and settings</h2></summary>
+            <form id="f-settings" style="margin-top:12px" novalidate></form>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-name">Growfica</span>
+      <p>Doorstep recycling for Lagos. Your empty bottles are worth money.</p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:hello@growfica.com">hello@growfica.com</a>
+      <a id="wa-foot" href="https://wa.me/2348108349600" target="_blank" rel="noopener">WhatsApp <span id="wa-num">+234 810 834 9600</span></a>
+      <a href="#join" data-tab="in">Log in</a>
+    </div>
+    <p class="foot-small">© Growfica · Lagos. Earn rates per kg follow scrap prices; the naira value of 1 $G stays fixed.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Site settings for a real deployment (copy site/config.example.js to site/config.js)
+site/config.js
+
+# Local secrets and tooling
+.env
+.env.*
+node_modules/
+supabase/.temp/
+supabase/.branches/
+.DS_Store
